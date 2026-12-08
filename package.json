@@ -1,0 +1,31 @@
+{
+  "name": "unbl0krman14-plus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unbl0krM@n14!Plus - the successor to Unbl0krM@n14!Classic",
+  "scripts": {
+    "dev": "npm run build:client && wrangler dev",
+    "dev:client": "vite",
+    "build": "npm run build:client && npm run check",
+    "build:client": "vite build",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "import:proxy-links": "node scripts/import-proxy-links.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply ubl0krmania --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ubl0krmania --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250914.0",
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "@types/node": "^22.18.0",
+    "better-sqlite3": "^12.4.1",
+    "hono": "^4.10.3",
+    "svelte": "^5.39.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.42.0"
+  }
+}

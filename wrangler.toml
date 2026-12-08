@@ -1,0 +1,15 @@
+name = "ubl0krmania-plus"
+main = "server/index.ts"
+compatibility_date = "2025-09-15"
+
+[assets]
+directory = "./dist/client"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ubl0krmania"
+migrations_dir = "db/migrations"
+# Replace with the id printed by: npx wrangler d1 create ubl0krmania
+database_id = "00000000-0000-0000-0000-000000000000"
