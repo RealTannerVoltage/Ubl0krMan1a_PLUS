@@ -11,5 +11,4 @@ not_found_handling = "single-page-application"
 binding = "DB"
 database_name = "ubl0krmania"
 migrations_dir = "db/migrations"
-# Replace with the id printed by: npx wrangler d1 create ubl0krmania
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "9c02c539-52c0-4358-a417-f8385c641845"
