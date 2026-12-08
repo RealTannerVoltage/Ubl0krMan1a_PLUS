@@ -10,6 +10,14 @@ export type InsertResult = {
   id: number;
 };
 
+export type StoredRequest = {
+  id: number;
+  kind: string;
+  message: string;
+  contact: string | null;
+  created_at: string;
+};
+
 const KINDS: RequestKind[] = ['game', 'proxy', 'other'];
 
 export function isRequestKind(value: unknown): value is RequestKind {
@@ -39,5 +47,17 @@ export class RequestRepository {
       .bind(message)
       .first<{ n: number }>();
     return row?.n ?? 0;
+  }
+
+  async list(): Promise<StoredRequest[]> {
+    const { results } = await this.db
+      .prepare(`SELECT id, kind, message, contact, created_at FROM requests ORDER BY id DESC LIMIT 200`)
+      .all<StoredRequest>();
+    return results ?? [];
+  }
+
+  async remove(id: number): Promise<boolean> {
+    const result = await this.db.prepare(`DELETE FROM requests WHERE id = ?`).bind(id).run();
+    return (result.meta.changes ?? 0) > 0;
   }
 }

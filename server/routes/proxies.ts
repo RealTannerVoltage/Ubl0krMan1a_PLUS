@@ -7,7 +7,7 @@ const SLUG_RE = /^[a-z0-9-]{1,64}$/;
 
 proxiesRouter.get('/proxies', async (c) => {
   const repo = new ProxyRepository(c.env.DB);
-  const proxies = await repo.list();
+  const proxies = await repo.listApproved();
   return c.json({ proxies });
 });
 
